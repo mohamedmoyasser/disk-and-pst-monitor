@@ -62,6 +62,32 @@ Trigger daily, "Run whether user is logged on or not", and set the task to stop 
 
 Alerts fire only on warning or critical, and the message names the disks and PSTs that failed, not the whole report.
 
+## What it prints
+
+Real output of `-DemoData` (built-in sample data, so it runs on any machine):
+
+```
+Disk and PST report - DEMO-PC (sample data) - 2026-12-18 19:15 UTC
+Overall: Critical
+
+Disks:
+
+Name Total  Free   FreePct UsedPct Status
+---- -----  ----   ------- ------- ------
+C:\  240 GB 3.4 GB    1.40   98.60 Critical
+D:\  931 GB 214 GB   23.00   77.00 OK
+E:\  465 GB 44 GB     9.50   90.50 Warning
+
+PST files:
+
+Path                                          Size    DriveFree Status
+----                                          ----    --------- ------
+D:\Outlook\contoso.com\ahmed ACME 12-2026.pst 18.4 GB 214 GB    OK
+E:\Archive\old-mail.pst                       41.2 GB 44 GB     OK
+```
+
+Exit code for that run: `2` (critical), which is what Task Scheduler sees.
+
 ## Self-test
 
 ```powershell
